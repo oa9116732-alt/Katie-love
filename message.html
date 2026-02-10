@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة حب</title>
+
+<style>
+body{
+  margin:0;
+  padding:40px 15px;
+  font-family:Arial;
+  text-align:center;
+  background: linear-gradient(135deg, #ffb6d5, #ff8ccf);
+  overflow-x:hidden;
+  color:#fff;
+  position:relative;
+}
+
+/* القلوب المتحركة */
+.heart{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:red;
+  transform:rotate(45deg);
+  animation: floatUp linear infinite;
+  border-radius:3px;
+}
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:red;
+  border-radius:50%;
+}
+.heart::before{ top:-9px; left:0; }
+.heart::after{ left:9px; top:0; }
+
+@keyframes floatUp{
+  0%{ transform: translateY(0) rotate(45deg); opacity:1;}
+  100%{ transform: translateY(-700px) rotate(45deg); opacity:0;}
+}
+
+/* صندوق المحتوى */
+.box{
+  max-width:650px;
+  margin:auto;
+  padding:30px;
+  border-radius:20px;
+  background:rgba(0,0,0,0.6);
+  position:relative;
+  z-index:10;
+}
+
+/* الصور */
+.photos{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+.photo-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.photo-box img{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #ff8ccf;
+}
+.photo-name{
+  margin-top:8px;
+  font-size:16px;
+  color:#ffd6e8;
+}
+
+/* الرسالة */
+#msg{
+  font-size:26px; /* حجم الخط الكبير */
+  line-height:1.9;
+  color:#ffd6e8;
+  text-align:center;
+  display:inline-block;
+  white-space:pre-wrap;
+  position:relative;
+}
+
+/* مؤشر الكتابة */
+#msg::after{
+  content:'|';
+  display:inline-block;
+  margin-left:3px;
+  animation: blink 0.7s infinite;
+  color:#fff;
+  font-weight:bold;
+}
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+
+/* لإخفاء المؤشر بعد انتهاء الكتابة */
+.no-cursor::after{
+  content:'';
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <div class="photos">
+    <div class="photo-box">
+      <img src="love.jpg">
+      <div class="photo-name">كاتي</div>
+    </div>
+    <div class="photo-box">
+      <img src="me.jpg">
+      <div class="photo-name">عمر</div>
+    </div>
+  </div>
+
+  <div id="msg"></div>
+
+</div>
+
+<script>
+// نص الرسالة
+const text = `كاتي انا عمري ما كنت بعرف اكتب كلام حب بس من اول ما دخلتي حياتي وانا حاسس ان الكلام كله بقى قليل عليكي انتي مش بس بنت بحبها انتي احساس جميل دخل قلبي وغير كل حاجة فيا وجودك في حياتي خلاني اشوف الدنيا بشكل احلى و الوانها بقت اوضح و ضحكتي بقت سبب سعادتي و صوتك بقى امان لقلبي كل مرة ببقى تعبان او مخنوق اول حاجة بفكر فيها اني اكلمك عشان ارتاح و فعلا مجرد ما اسمع صوتك بحس ان كل حاجة وحشة اختفت انتي مش لحظة حب و تعدي لا انتي حب ثابت جوا قلبي كل يوم بيكبر اكتر و اكتر و كل ثانية بقضيها وانا بفكر فيكي بحس اني انسان محظوظ قوي عشان عندي بنت زيك في حياتي انتي الوحيدة اللي قلبي اختارها من غير ما اساله ليه و كل مرة ابصلك بحس اني عايز الزمن يقف عند اللحظة دي عشان افضل شايفك قدامي على طول انتي الامان اللي كنت بدور عليه و الراحة اللي عمري ما لقيتها في حد قبل كده و كل يوم بيعد بحس اني متعلق بيكي اكتر و محتاجك في حياتي اكتر و مش متخيل يومي من غير كلامك ولا ضحكتك ولا وجودك جنبي و لو في يوم زعلتك او قصرت معاكي فصدقيني عمري ما اقصد و كل اللي جوايا ليكي حب صافي من غير لعب ولا كذب ولا تمثيل انتي حبيبتي و صاحبتي و كل حياتي و مهما الدنيا ضغطت علينا او بعدتنا عن بعض قلبي عمره ما يعرف غيرك و عمري ما احب غيرك و كل مرة اقول بحبك بحس انها كلمة قليلة بس هي اقرب حاجة اقدر اوصف بيها اللي جوا قلبي ليكي و بوعدك اني افضل جنبك على قد ما اقدر و احاول دايما اخليكي مبسوطة و اكون سبب ضحكتك مش دموعك و افضل شايلك في قلبي قبل اي حد و في اي وقت و مهما حصل هتفضلي كاتي اللي بحبها و اللي اختارتها قلبي من غير تفكير`;
+
+// سرعة الكتابة
+let i = 0;
+const speed = 100; // بطيئة جدًا ورومانسية
+
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("msg").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  } else {
+    // اختفاء مؤشر الكتابة بعد انتهاء الرسالة
+    document.getElementById("msg").classList.add("no-cursor");
+  }
+}
+
+window.onload = typeWriter;
+
+// توليد القلوب المتحركة باستمرار مع ألوان متغيرة
+function createHeart(){
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random()*window.innerWidth + "px";
+  heart.style.background = ['#ff5fa2','#ffb6d5','#ff8ccf','#ff8c8c','#ffa6e0'][Math.floor(Math.random()*5)];
+  heart.style.animationDuration = 3 + Math.random()*3 + "s";
+  document.body.appendChild(heart);
+  // إزالة القلب بعد انتهاء التحريك
+  setTimeout(()=>{ heart.remove(); }, 6000);
+}
+
+// استمرارية توليد القلوب
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
